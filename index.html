@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ru" data-theme="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta name="theme-color" content="#0a0a0c" />
+    <meta name="description" content="Unit 7 grammar trainer: passive voice, quantifiers, indefinite pronouns. Teoria, rozbiór, praktyka i sprawdzian." />
+    <title>Unit 7 · Grammar trainer</title>
+  </head>
+  <body>
+    <div id="app"></div>
+
+    <dialog id="cheatsheet" class="modal" aria-label="Шпаргалка">
+      <div class="modal-inner">
+        <div class="modal-head">
+          <span class="label">Шпаргалка · unit 7</span>
+          <form method="dialog"><button class="modal-close" aria-label="Закрыть">×</button></form>
+        </div>
+        <div id="cheatsheet-body"></div>
+      </div>
+    </dialog>
+
+    <dialog id="reset-dialog" class="modal" aria-label="Сброс прогресса">
+      <div class="modal-inner">
+        <div class="modal-head">
+          <span class="label">Сброс прогресса</span>
+          <form method="dialog"><button class="modal-close" aria-label="Закрыть">×</button></form>
+        </div>
+        <h2>Точно сбросить?</h2>
+        <p>Удалится весь прогресс: проценты по каждому правилу, уровни сложности и история сессий. Это действие нельзя отменить.</p>
+        <div class="modal-actions">
+          <form method="dialog"><button class="btn btn--ghost">Отмена</button></form>
+          <button class="btn" id="reset-confirm">Сбросить</button>
+        </div>
+      </div>
+    </dialog>
+
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>
