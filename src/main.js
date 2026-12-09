@@ -15,6 +15,8 @@ import {
   totalRules
 } from './progress.js';
 
+document.documentElement.classList.add('js');
+
 const app = document.getElementById('app');
 const progress = loadProgress();
 let view = { name: 'home' };
@@ -60,6 +62,13 @@ const typeLabel = {
   choice: 'Выбор',
   transform: 'Трансформация',
   translation: 'Перевод PL → EN'
+};
+
+const taskInstruction = {
+  gap: 'Впиши пропущенную форму в поле ниже.',
+  choice: 'Выбери один правильный вариант.',
+  transform: 'Перепиши предложение по подсказке в скобках.',
+  translation: 'Переведи фразу с польского на английский.'
 };
 
 const modeLabel = {
@@ -665,6 +674,7 @@ function sessionTemplate() {
           <span class="label">${typeLabel[item.type]}</span>
           <span class="tag">${esc(rule.name)}</span>
         </div>
+        <p class="task-instruction">${taskInstruction[item.type]}</p>
         ${promptView(item)}
         <div class="task-rule" id="task-rule"><span class="label">Схема</span><span>${esc(rule.formula)}</span></div>
         ${currentAnswerView()}
@@ -882,6 +892,7 @@ function initReveals() {
     n.style.setProperty('--delay', `${Math.min(i * 70, 300)}ms`);
     io.observe(n);
   });
+  setTimeout(() => nodes.forEach((n) => n.classList.add('in')), 1600);
 }
 
 /* ---------- actions ---------- */

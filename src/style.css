@@ -580,6 +580,12 @@ p { margin: 0; }
 .gap-blank.is-filled { color: var(--text-primary); border-color: var(--text-tertiary); }
 .gap-cue { margin-top: 10px; color: var(--accent); }
 
+.task-instruction {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
 .task-rule {
   display: flex;
   align-items: baseline;
@@ -838,8 +844,9 @@ p { margin: 0; }
 
 /* ---------- motion ---------- */
 
-.reveal { opacity: 0; transform: translateY(24px); }
-.reveal.in { animation: reveal 700ms var(--ease) var(--delay, 0ms) both; }
+.reveal { opacity: 1; }
+.js .reveal { opacity: 0; transform: translateY(24px); }
+.js .reveal.in { animation: reveal 700ms var(--ease) var(--delay, 0ms) both; }
 @keyframes reveal { to { opacity: 1; transform: none; } }
 
 /* ---------- responsive ---------- */
@@ -867,7 +874,13 @@ p { margin: 0; }
   .card { padding: 20px; }
   .theory-title { margin-top: 18px; }
   .bd-line { font-size: 18px; }
-  .gap-sentence, .task-rule {
+  .gap-sentence, .task-instruction {
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+.task-rule {
   display: flex;
   align-items: baseline;
   gap: 10px;
@@ -900,6 +913,18 @@ p { margin: 0; }
   .scheme-text { gap: 4px 8px; }
   .scheme-formula { font-size: 11px; }
   .rule-row-meter .meter { width: 62px; }
+  .steps {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px;
+    overflow: visible;
+  }
+  .step {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 6px;
+  }
+  .step-name { font-size: 10px; letter-spacing: 0.04em; }
 }
 
 @media (prefers-reduced-motion: reduce) {
